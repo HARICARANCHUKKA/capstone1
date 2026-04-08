@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Features — QuantumVault</title>
+<link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+</head>
+<body>
+<canvas id="particles"></canvas>
+<aside class="sidebar">
+  <a href="index.html" class="sidebar-brand"><span class="q-icon">⬡</span> QuantumVault</a>
+  <nav class="sidebar-nav">
+    <div class="nav-section">Main</div>
+    <a href="dashboard.html"><span class="nav-icon">📊</span> Dashboard</a>
+    <a href="upload.html"><span class="nav-icon">⬆</span> Upload File</a>
+    <a href="my-files.html"><span class="nav-icon">📁</span> My Files</a>
+    <a href="verify.html"><span class="nav-icon">✅</span> Verify File</a>
+    <div class="nav-section">Security</div>
+    <a href="signatures.html"><span class="nav-icon">🔏</span> Signatures</a>
+    <a href="audit-log.html"><span class="nav-icon">📋</span> Audit Log</a>
+    <a href="aws-services.html"><span class="nav-icon">☁️</span> AWS Services</a>
+    <div class="nav-section">Account</div>
+    <a href="profile.html"><span class="nav-icon">👤</span> Profile</a>
+    <a href="settings.html"><span class="nav-icon">⚙️</span> Settings</a>
+    <a href="about.html"><span class="nav-icon">ℹ️</span> About</a>
+    <a href="features.html" class="active"><span class="nav-icon">🚀</span> Features</a>
+    <a href="login.html" style="margin-top:1rem;color:var(--red)"><span class="nav-icon">🚪</span> Logout</a>
+  </nav>
+  <div class="sidebar-footer"><div class="user-pill"><div class="user-avatar">HC</div><div class="user-name">Hari Charan Chukka</div></div></div>
+</aside>
+<main class="main-content">
+  <div class="page-header fade-up">
+    <div class="page-title">Features</div>
+    <div class="page-sub">Everything QuantumVault does to protect your files</div>
+  </div>
+  <div class="grid-3 fade-up">
+    <div class="card"><div style="font-size:2rem;margin-bottom:0.75rem">🔒</div><h3 style="font-family:var(--font-head);font-size:0.88rem;color:var(--cyan);margin-bottom:0.5rem">AES-256 ENCRYPTION</h3><p style="font-size:0.82rem;color:var(--text2);line-height:1.6">Every file is encrypted with AES-256 before it leaves your browser. Even if someone gets the file from S3, they cannot read it.</p></div>
+    <div class="card"><div style="font-size:2rem;margin-bottom:0.75rem">🧬</div><h3 style="font-family:var(--font-head);font-size:0.88rem;color:var(--green);margin-bottom:0.5rem">CRYSTALS-DILITHIUM</h3><p style="font-size:0.82rem;color:var(--text2);line-height:1.6">Post-quantum digital signatures using NIST FIPS 204 standard. Resists attacks from both classical and quantum computers.</p></div>
+    <div class="card"><div style="font-size:2rem;margin-bottom:0.75rem">🔍</div><h3 style="font-family:var(--font-head);font-size:0.88rem;color:var(--purple);margin-bottom:0.5rem">SHA-256 HASHING</h3><p style="font-size:0.82rem;color:var(--text2);line-height:1.6">Every file gets a unique SHA-256 fingerprint. A single changed byte produces a completely different hash — tamper detection is instant.</p></div>
+    <div class="card"><div style="font-size:2rem;margin-bottom:0.75rem">✅</div><h3 style="font-family:var(--font-head);font-size:0.88rem;color:var(--yellow);margin-bottom:0.5rem">TAMPER DETECTION</h3><p style="font-size:0.82rem;color:var(--text2);line-height:1.6">Upload any file to verify it. The system re-checks the hash and signature in seconds and tells you if anything was changed.</p></div>
+    <div class="card"><div style="font-size:2rem;margin-bottom:0.75rem">🪣</div><h3 style="font-family:var(--font-head);font-size:0.88rem;color:var(--cyan);margin-bottom:0.5rem">AWS S3 STORAGE</h3><p style="font-size:0.82rem;color:var(--text2);line-height:1.6">Private, encrypted, versioned S3 bucket. All public access blocked. Server-side encryption enabled. Audit logging active.</p></div>
+    <div class="card"><div style="font-size:2rem;margin-bottom:0.75rem">🔑</div><h3 style="font-family:var(--font-head);font-size:0.88rem;color:var(--green);margin-bottom:0.5rem">AWS KMS KEYS</h3><p style="font-size:0.82rem;color:var(--text2);line-height:1.6">Private signing keys never leave AWS KMS hardware security modules. Zero exposure risk from application-level key management.</p></div>
+    <div class="card"><div style="font-size:2rem;margin-bottom:0.75rem">📋</div><h3 style="font-family:var(--font-head);font-size:0.88rem;color:var(--purple);margin-bottom:0.5rem">FULL AUDIT TRAIL</h3><p style="font-size:0.82rem;color:var(--text2);line-height:1.6">Every upload, verification, login, and key usage is logged in CloudWatch. Tamper-evident records for compliance.</p></div>
+    <div class="card"><div style="font-size:2rem;margin-bottom:0.75rem">🌐</div><h3 style="font-family:var(--font-head);font-size:0.88rem;color:var(--yellow);margin-bottom:0.5rem">HTTPS EVERYWHERE</h3><p style="font-size:0.82rem;color:var(--text2);line-height:1.6">AWS Amplify + Certificate Manager enforce HTTPS on all pages. All data between your browser and the server is encrypted.</p></div>
+    <div class="card"><div style="font-size:2rem;margin-bottom:0.75rem">⚡</div><h3 style="font-family:var(--font-head);font-size:0.88rem;color:var(--cyan);margin-bottom:0.5rem">AUTO-DEPLOY</h3><p style="font-size:0.82rem;color:var(--text2);line-height:1.6">Push code to GitHub and Amplify redeploys automatically. No manual steps. Always up to date.</p></div>
+  </div>
+  <div class="card fade-up" style="margin-top:0">
+    <div style="text-align:center;padding:1rem">
+      <h3 style="font-family:var(--font-head);font-size:1.2rem;margin-bottom:0.75rem">Ready to protect your files?</h3>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+        <a href="signup.html" class="btn-primary">Get Started Free</a>
+        <a href="login.html" class="btn-ghost">Already have an account</a>
+      </div>
+    </div>
+  </div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

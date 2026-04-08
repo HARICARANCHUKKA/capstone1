@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profile — QuantumVault</title>
+<link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+</head>
+<body>
+<canvas id="particles"></canvas>
+<aside class="sidebar">
+  <a href="index.html" class="sidebar-brand"><span class="q-icon">⬡</span> QuantumVault</a>
+  <nav class="sidebar-nav">
+    <div class="nav-section">Main</div>
+    <a href="dashboard.html"><span class="nav-icon">📊</span> Dashboard</a>
+    <a href="upload.html"><span class="nav-icon">⬆</span> Upload File</a>
+    <a href="my-files.html"><span class="nav-icon">📁</span> My Files</a>
+    <a href="verify.html"><span class="nav-icon">✅</span> Verify File</a>
+    <div class="nav-section">Security</div>
+    <a href="signatures.html"><span class="nav-icon">🔏</span> Signatures</a>
+    <a href="audit-log.html"><span class="nav-icon">📋</span> Audit Log</a>
+    <a href="aws-services.html"><span class="nav-icon">☁️</span> AWS Services</a>
+    <div class="nav-section">Account</div>
+    <a href="profile.html" class="active"><span class="nav-icon">👤</span> Profile</a>
+    <a href="settings.html"><span class="nav-icon">⚙️</span> Settings</a>
+    <a href="about.html"><span class="nav-icon">ℹ️</span> About</a>
+    <a href="features.html"><span class="nav-icon">🚀</span> Features</a>
+    <a href="login.html" style="margin-top:1rem;color:var(--red)"><span class="nav-icon">🚪</span> Logout</a>
+  </nav>
+  <div class="sidebar-footer"><div class="user-pill"><div class="user-avatar">HC</div><div class="user-name">Hari Charan Chukka</div></div></div>
+</aside>
+<main class="main-content">
+  <div class="page-header fade-up">
+    <div class="page-title">My Profile</div>
+    <div class="page-sub">Manage your account information</div>
+  </div>
+  <div class="grid-2">
+    <div class="card fade-up">
+      <div class="card-header"><span class="card-title">ACCOUNT DETAILS</span></div>
+      <div style="text-align:center;padding:1rem 0 1.5rem">
+        <div class="profile-avatar-lg" style="margin:0 auto">HC</div>
+        <div style="font-family:var(--font-head);font-size:1.1rem;color:var(--text)">Hari Charan Chukka</div>
+        <div style="color:var(--text2);font-size:0.85rem;margin-top:0.25rem">hc@pace.edu</div>
+        <span class="card-badge badge-cyan" style="margin-top:0.5rem;display:inline-block">Master's Student</span>
+      </div>
+      <form class="auth-form">
+        <div class="form-row">
+          <div class="form-group"><label>FIRST NAME</label><input type="text" class="form-input" value="Hari"></div>
+          <div class="form-group"><label>LAST NAME</label><input type="text" class="form-input" value="Charan Chukka"></div>
+        </div>
+        <div class="form-group"><label>EMAIL</label><input type="email" class="form-input" value="hc@pace.edu"></div>
+        <div class="form-group"><label>UNIVERSITY</label><input type="text" class="form-input" value="Pace University, New York"></div>
+        <div class="form-group"><label>PROGRAM</label><input type="text" class="form-input" value="MS Cybersecurity — Spring 2026"></div>
+        <button type="button" class="btn-primary">Save Changes</button>
+      </form>
+    </div>
+    <div>
+      <div class="card fade-up">
+        <div class="card-header"><span class="card-title">CHANGE PASSWORD</span></div>
+        <form class="auth-form">
+          <div class="form-group"><label>CURRENT PASSWORD</label><input type="password" class="form-input" placeholder="Current password"></div>
+          <div class="form-group"><label>NEW PASSWORD</label><input type="password" class="form-input" id="password" placeholder="New password">
+            <div class="strength-bar"><div class="strength-fill"></div></div>
+          </div>
+          <div class="form-group"><label>CONFIRM NEW PASSWORD</label><input type="password" class="form-input" placeholder="Confirm new password"></div>
+          <button type="button" class="btn-primary">Update Password</button>
+        </form>
+      </div>
+      <div class="card fade-up">
+        <div class="card-header"><span class="card-title">ACCOUNT STATS</span></div>
+        <div style="display:flex;flex-direction:column;gap:0.5rem">
+          <div style="display:flex;justify-content:space-between;padding:0.6rem 0;border-bottom:1px solid var(--border)"><span style="color:var(--text2);font-size:0.85rem">Files Uploaded</span><span style="font-family:var(--font-mono);color:var(--cyan)">24</span></div>
+          <div style="display:flex;justify-content:space-between;padding:0.6rem 0;border-bottom:1px solid var(--border)"><span style="color:var(--text2);font-size:0.85rem">Verifications Run</span><span style="font-family:var(--font-mono);color:var(--cyan)">47</span></div>
+          <div style="display:flex;justify-content:space-between;padding:0.6rem 0;border-bottom:1px solid var(--border)"><span style="color:var(--text2);font-size:0.85rem">Storage Used</span><span style="font-family:var(--font-mono);color:var(--cyan)">142 MB</span></div>
+          <div style="display:flex;justify-content:space-between;padding:0.6rem 0"><span style="color:var(--text2);font-size:0.85rem">Member Since</span><span style="font-family:var(--font-mono);color:var(--cyan)">Jan 2026</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

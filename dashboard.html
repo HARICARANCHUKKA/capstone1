@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — QuantumVault</title>
+<link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+</head>
+<body>
+<canvas id="particles"></canvas>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <a href="index.html" class="sidebar-brand"><span class="q-icon">⬡</span> QuantumVault</a>
+  <nav class="sidebar-nav">
+    <div class="nav-section">Main</div>
+    <a href="dashboard.html" class="active"><span class="nav-icon">📊</span> Dashboard</a>
+    <a href="upload.html"><span class="nav-icon">⬆</span> Upload File</a>
+    <a href="my-files.html"><span class="nav-icon">📁</span> My Files</a>
+    <a href="verify.html"><span class="nav-icon">✅</span> Verify File</a>
+    <div class="nav-section">Security</div>
+    <a href="signatures.html"><span class="nav-icon">🔏</span> Signatures</a>
+    <a href="audit-log.html"><span class="nav-icon">📋</span> Audit Log</a>
+    <a href="aws-services.html"><span class="nav-icon">☁️</span> AWS Services</a>
+    <div class="nav-section">Account</div>
+    <a href="profile.html"><span class="nav-icon">👤</span> Profile</a>
+    <a href="settings.html"><span class="nav-icon">⚙️</span> Settings</a>
+    <a href="about.html"><span class="nav-icon">ℹ️</span> About</a>
+    <a href="features.html"><span class="nav-icon">🚀</span> Features</a>
+    <a href="login.html" style="margin-top:1rem;color:var(--red)"><span class="nav-icon">🚪</span> Logout</a>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="user-pill">
+      <div class="user-avatar">HC</div>
+      <div class="user-name">Hari Charan Chukka</div>
+    </div>
+    <div style="font-family:var(--font-mono);font-size:0.68rem;color:var(--text3)">Pace University • Spring 2026</div>
+  </div>
+</aside>
+
+<main class="main-content">
+  <div class="page-header fade-up">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div>
+        <div class="page-title">Dashboard</div>
+        <div class="page-sub">Welcome back, <span>Hari Charan</span> — your vault is secure</div>
+      </div>
+      <a href="upload.html" class="btn-primary">⬆ Upload New File</a>
+    </div>
+  </div>
+
+  <!-- Stats Grid -->
+  <div class="stats-grid fade-up">
+    <div class="stat-card cyan">
+      <div class="stat-card-label">TOTAL FILES</div>
+      <div class="stat-card-value">24</div>
+      <div class="stat-card-sub">+3 this week</div>
+      <div class="stat-card-icon">📁</div>
+    </div>
+    <div class="stat-card green">
+      <div class="stat-card-label">VERIFIED</div>
+      <div class="stat-card-value">22</div>
+      <div class="stat-card-sub">91.7% integrity rate</div>
+      <div class="stat-card-icon">✅</div>
+    </div>
+    <div class="stat-card purple">
+      <div class="stat-card-label">SIGNATURES</div>
+      <div class="stat-card-value">24</div>
+      <div class="stat-card-sub">CRYSTALS-Dilithium</div>
+      <div class="stat-card-icon">🔏</div>
+    </div>
+    <div class="stat-card yellow">
+      <div class="stat-card-label">STORAGE USED</div>
+      <div class="stat-card-value">142 MB</div>
+      <div class="stat-card-sub">AWS S3 encrypted</div>
+      <div class="stat-card-icon">☁️</div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <!-- Recent Files -->
+    <div class="card fade-up">
+      <div class="card-header">
+        <span class="card-title">RECENT FILES</span>
+        <a href="my-files.html" class="btn-outline" style="font-size:0.78rem;padding:0.3rem 0.9rem">View All</a>
+      </div>
+      <table class="data-table">
+        <thead><tr><th>File</th><th>Size</th><th>Status</th><th>Date</th></tr></thead>
+        <tbody>
+          <tr><td class="file-name">capstone_report.pdf</td><td class="mono">1.4 MB</td><td><span class="status status-verified">Verified</span></td><td class="mono">Mar 25</td></tr>
+          <tr><td class="file-name">research_data.xlsx</td><td class="mono">380 KB</td><td><span class="status status-verified">Verified</span></td><td class="mono">Mar 24</td></tr>
+          <tr><td class="file-name">project_notes.docx</td><td class="mono">92 KB</td><td><span class="status status-pending">Pending</span></td><td class="mono">Mar 23</td></tr>
+          <tr><td class="file-name">aws_config.json</td><td class="mono">4 KB</td><td><span class="status status-failed">Failed</span></td><td class="mono">Mar 22</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Activity Feed -->
+    <div class="card fade-up">
+      <div class="card-header"><span class="card-title">RECENT ACTIVITY</span><span class="card-badge badge-cyan">Live</span></div>
+      <div class="activity-item">
+        <div class="activity-dot green"></div>
+        <div>
+          <div class="activity-text"><strong>capstone_report.pdf</strong> verified successfully</div>
+          <div class="activity-time">2 minutes ago</div>
+        </div>
+      </div>
+      <div class="activity-item">
+        <div class="activity-dot cyan"></div>
+        <div>
+          <div class="activity-text"><strong>research_data.xlsx</strong> encrypted and uploaded</div>
+          <div class="activity-time">1 hour ago</div>
+        </div>
+      </div>
+      <div class="activity-item">
+        <div class="activity-dot red"></div>
+        <div>
+          <div class="activity-text"><strong>aws_config.json</strong> verification failed — tamper detected</div>
+          <div class="activity-time">3 hours ago</div>
+        </div>
+      </div>
+      <div class="activity-item">
+        <div class="activity-dot yellow"></div>
+        <div>
+          <div class="activity-text"><strong>project_notes.docx</strong> signature generation pending</div>
+          <div class="activity-time">Yesterday</div>
+        </div>
+      </div>
+      <div class="activity-item">
+        <div class="activity-dot cyan"></div>
+        <div>
+          <div class="activity-text">KMS key rotated — all signatures updated</div>
+          <div class="activity-time">2 days ago</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Security Status -->
+  <div class="card fade-up">
+    <div class="card-header"><span class="card-title">SECURITY STATUS</span><span class="card-badge badge-green">All Systems Secure</span></div>
+    <div class="grid-3">
+      <div style="text-align:center;padding:1rem">
+        <div style="font-size:2rem;margin-bottom:0.5rem">🛡️</div>
+        <div style="font-family:var(--font-head);font-size:0.8rem;color:var(--green);margin-bottom:0.3rem">ENCRYPTION</div>
+        <div style="font-size:0.82rem;color:var(--text2)">AES-256 Active</div>
+      </div>
+      <div style="text-align:center;padding:1rem;border-left:1px solid var(--border);border-right:1px solid var(--border)">
+        <div style="font-size:2rem;margin-bottom:0.5rem">🔏</div>
+        <div style="font-family:var(--font-head);font-size:0.8rem;color:var(--cyan);margin-bottom:0.3rem">SIGNATURES</div>
+        <div style="font-size:0.82rem;color:var(--text2)">CRYSTALS-Dilithium</div>
+      </div>
+      <div style="text-align:center;padding:1rem">
+        <div style="font-size:2rem;margin-bottom:0.5rem">☁️</div>
+        <div style="font-family:var(--font-head);font-size:0.8rem;color:var(--purple);margin-bottom:0.3rem">STORAGE</div>
+        <div style="font-size:0.82rem;color:var(--text2)">AWS S3 Secured</div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Upload File — QuantumVault</title>
+<link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+</head>
+<body>
+<canvas id="particles"></canvas>
+<aside class="sidebar">
+  <a href="index.html" class="sidebar-brand"><span class="q-icon">⬡</span> QuantumVault</a>
+  <nav class="sidebar-nav">
+    <div class="nav-section">Main</div>
+    <a href="dashboard.html"><span class="nav-icon">📊</span> Dashboard</a>
+    <a href="upload.html" class="active"><span class="nav-icon">⬆</span> Upload File</a>
+    <a href="my-files.html"><span class="nav-icon">📁</span> My Files</a>
+    <a href="verify.html"><span class="nav-icon">✅</span> Verify File</a>
+    <div class="nav-section">Security</div>
+    <a href="signatures.html"><span class="nav-icon">🔏</span> Signatures</a>
+    <a href="audit-log.html"><span class="nav-icon">📋</span> Audit Log</a>
+    <a href="aws-services.html"><span class="nav-icon">☁️</span> AWS Services</a>
+    <div class="nav-section">Account</div>
+    <a href="profile.html"><span class="nav-icon">👤</span> Profile</a>
+    <a href="settings.html"><span class="nav-icon">⚙️</span> Settings</a>
+    <a href="about.html"><span class="nav-icon">ℹ️</span> About</a>
+    <a href="features.html"><span class="nav-icon">🚀</span> Features</a>
+    <a href="login.html" style="margin-top:1rem;color:var(--red)"><span class="nav-icon">🚪</span> Logout</a>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="user-pill"><div class="user-avatar">HC</div><div class="user-name">Hari Charan Chukka</div></div>
+  </div>
+</aside>
+
+<main class="main-content">
+  <div class="page-header fade-up">
+    <div class="page-title">Upload File</div>
+    <div class="page-sub">Files are encrypted, hashed, and signed before storage</div>
+  </div>
+
+  <div class="grid-2">
+    <div>
+      <!-- Upload Zone -->
+      <div class="card fade-up">
+        <div class="card-header"><span class="card-title">SELECT FILE</span></div>
+        <div class="upload-zone">
+          <input type="file" id="file-input">
+          <div class="upload-icon">📂</div>
+          <h4>Drop your file here</h4>
+          <p>or click to browse — any file type accepted</p>
+          <p style="margin-top:0.5rem;font-size:0.75rem;color:var(--text3);font-family:var(--font-mono)">Max size: 100 MB</p>
+        </div>
+
+        <!-- File Preview -->
+        <div id="file-preview" style="display:none;margin-top:1rem;background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:1rem;align-items:center;gap:0.75rem">
+          <div style="font-size:2rem">📄</div>
+          <div style="flex:1">
+            <div id="selected-file-name" style="font-size:0.9rem;font-weight:500;color:var(--text)">filename.pdf</div>
+            <div id="selected-file-size" style="font-size:0.75rem;color:var(--text3);font-family:var(--font-mono)">0 KB</div>
+          </div>
+          <span class="status status-verified">Ready</span>
+        </div>
+
+        <!-- Progress -->
+        <div id="progress-wrap" style="display:none;margin-top:1rem">
+          <div class="progress-wrap">
+            <div class="progress-label"><span>Encrypting & uploading...</span><span id="progress-pct">0%</span></div>
+            <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+          </div>
+        </div>
+
+        <!-- Success -->
+        <div id="upload-success" style="display:none;margin-top:1rem">
+          <div class="alert alert-green">
+            <span class="alert-icon">✅</span>
+            <div><strong>Upload Complete!</strong> Your file has been encrypted, signed, and stored securely in AWS S3. <a href="my-files.html" class="form-link">View in My Files →</a></div>
+          </div>
+        </div>
+
+        <div style="margin-top:1.25rem;display:flex;gap:0.75rem">
+          <button id="upload-btn" class="btn-primary" style="flex:1">⬆ Encrypt &amp; Upload</button>
+          <button class="btn-ghost" onclick="document.getElementById('file-preview').style.display='none';document.getElementById('progress-wrap').style.display='none';document.getElementById('upload-success').style.display='none'">Clear</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Security Pipeline -->
+    <div>
+      <div class="card fade-up">
+        <div class="card-header"><span class="card-title">SECURITY PIPELINE</span><span class="card-badge badge-cyan">Auto</span></div>
+        <div class="crypto-steps">
+          <div class="crypto-step">
+            <div class="step-num done">1</div>
+            <div class="step-body">
+              <div class="step-title">SHA-256 HASHING</div>
+              <div class="step-desc">Unique fingerprint generated from file contents. Any change to the file produces a completely different hash.</div>
+            </div>
+          </div>
+          <div class="crypto-step">
+            <div class="step-num done">2</div>
+            <div class="step-body">
+              <div class="step-title">AES-256 ENCRYPTION</div>
+              <div class="step-desc">File contents encrypted with AES-256 before leaving your session. Nobody can read the stored file.</div>
+            </div>
+          </div>
+          <div class="crypto-step">
+            <div class="step-num active">3</div>
+            <div class="step-body">
+              <div class="step-title">CRYSTALS-DILITHIUM SIGNATURE</div>
+              <div class="step-desc">Post-quantum digital signature generated via AWS KMS. Proves authenticity and resists quantum attacks.</div>
+            </div>
+          </div>
+          <div class="crypto-step">
+            <div class="step-num waiting">4</div>
+            <div class="step-body">
+              <div class="step-title">AWS S3 STORAGE</div>
+              <div class="step-desc">Encrypted file stored in private S3 bucket. Hash and signature saved to database for verification.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card fade-up">
+        <div class="card-header"><span class="card-title">SUPPORTED FORMATS</span></div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem">
+          <span class="card-badge badge-cyan">PDF</span><span class="card-badge badge-cyan">DOCX</span><span class="card-badge badge-cyan">XLSX</span><span class="card-badge badge-cyan">PPTX</span><span class="card-badge badge-green">JPG</span><span class="card-badge badge-green">PNG</span><span class="card-badge badge-purple">ZIP</span><span class="card-badge badge-yellow">TXT</span><span class="card-badge badge-yellow">JSON</span><span class="card-badge badge-yellow">CSV</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verify File — QuantumVault</title>
+<link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+</head>
+<body>
+<canvas id="particles"></canvas>
+<aside class="sidebar">
+  <a href="index.html" class="sidebar-brand"><span class="q-icon">⬡</span> QuantumVault</a>
+  <nav class="sidebar-nav">
+    <div class="nav-section">Main</div>
+    <a href="dashboard.html"><span class="nav-icon">📊</span> Dashboard</a>
+    <a href="upload.html"><span class="nav-icon">⬆</span> Upload File</a>
+    <a href="my-files.html"><span class="nav-icon">📁</span> My Files</a>
+    <a href="verify.html" class="active"><span class="nav-icon">✅</span> Verify File</a>
+    <div class="nav-section">Security</div>
+    <a href="signatures.html"><span class="nav-icon">🔏</span> Signatures</a>
+    <a href="audit-log.html"><span class="nav-icon">📋</span> Audit Log</a>
+    <a href="aws-services.html"><span class="nav-icon">☁️</span> AWS Services</a>
+    <div class="nav-section">Account</div>
+    <a href="profile.html"><span class="nav-icon">👤</span> Profile</a>
+    <a href="settings.html"><span class="nav-icon">⚙️</span> Settings</a>
+    <a href="about.html"><span class="nav-icon">ℹ️</span> About</a>
+    <a href="features.html"><span class="nav-icon">🚀</span> Features</a>
+    <a href="login.html" style="margin-top:1rem;color:var(--red)"><span class="nav-icon">🚪</span> Logout</a>
+  </nav>
+  <div class="sidebar-footer"><div class="user-pill"><div class="user-avatar">HC</div><div class="user-name">Hari Charan Chukka</div></div></div>
+</aside>
+
+<main class="main-content">
+  <div class="page-header fade-up">
+    <div class="page-title">Verify File</div>
+    <div class="page-sub">Upload a file to check if it has been tampered with</div>
+  </div>
+
+  <div class="grid-2">
+    <div>
+      <div class="card fade-up">
+        <div class="card-header"><span class="card-title">UPLOAD FILE TO VERIFY</span></div>
+        <div class="upload-zone" style="padding:2rem">
+          <input type="file">
+          <div class="upload-icon">🔍</div>
+          <h4>Drop file to verify</h4>
+          <p>The system will recompute the hash and check the digital signature</p>
+        </div>
+        <div style="margin-top:1rem;display:flex;gap:0.75rem">
+          <button id="verify-btn" class="btn-primary" style="flex:1">🔍 Verify Integrity</button>
+          <a href="my-files.html" class="btn-ghost">My Files</a>
+        </div>
+      </div>
+
+      <!-- Result: Verified -->
+      <div id="verify-result" class="card fade-up" style="display:none">
+        <div class="card-header"><span class="card-title">VERIFICATION RESULT</span></div>
+        <div class="alert alert-green" style="margin-bottom:1rem">
+          <span class="alert-icon">✅</span>
+          <div><strong>File Verified Successfully</strong><br><span style="font-size:0.82rem">This file has not been modified since it was uploaded. The hash and digital signature both match.</span></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:0.75rem">
+          <div>
+            <div style="font-size:0.72rem;color:var(--text3);font-family:var(--font-mono);margin-bottom:0.3rem">STORED HASH (SHA-256)</div>
+            <div class="hash-display">a3f8c2d1e9b4f7a2c5d8e1f4a7b2c5d8e1f4a7b2c5d8e1f4a7b2c5d8e1f49d1e</div>
+          </div>
+          <div>
+            <div style="font-size:0.72rem;color:var(--text3);font-family:var(--font-mono);margin-bottom:0.3rem">COMPUTED HASH (SHA-256)</div>
+            <div class="hash-display" style="border-color:rgba(16,185,129,0.4);color:var(--green)">a3f8c2d1e9b4f7a2c5d8e1f4a7b2c5d8e1f4a7b2c5d8e1f4a7b2c5d8e1f49d1e</div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.2);border-radius:8px;padding:0.75rem 1rem">
+            <span style="font-size:0.82rem;color:var(--green)">✓ Hashes match</span>
+            <span style="font-size:0.82rem;color:var(--green)">✓ Signature valid</span>
+            <span style="font-size:0.82rem;color:var(--green)">✓ File authentic</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="card fade-up">
+        <div class="card-header"><span class="card-title">HOW VERIFICATION WORKS</span></div>
+        <div class="crypto-steps">
+          <div class="crypto-step">
+            <div class="step-num done">1</div>
+            <div class="step-body"><div class="step-title">RECOMPUTE HASH</div><div class="step-desc">System calculates a fresh SHA-256 hash of your uploaded file</div></div>
+          </div>
+          <div class="crypto-step">
+            <div class="step-num done">2</div>
+            <div class="step-body"><div class="step-title">COMPARE HASHES</div><div class="step-desc">New hash is compared against the original stored hash</div></div>
+          </div>
+          <div class="crypto-step">
+            <div class="step-num done">3</div>
+            <div class="step-body"><div class="step-title">VALIDATE SIGNATURE</div><div class="step-desc">CRYSTALS-Dilithium signature re-validated via AWS KMS</div></div>
+          </div>
+          <div class="crypto-step">
+            <div class="step-num done">4</div>
+            <div class="step-body"><div class="step-title">REPORT RESULT</div><div class="step-desc">File is confirmed authentic or flagged as tampered</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card fade-up">
+        <div class="card-header"><span class="card-title">RECENT VERIFICATIONS</span></div>
+        <table class="data-table">
+          <thead><tr><th>File</th><th>Result</th><th>Time</th></tr></thead>
+          <tbody>
+            <tr><td class="file-name">capstone_report.pdf</td><td><span class="status status-verified">Verified</span></td><td class="mono">2 min ago</td></tr>
+            <tr><td class="file-name">research_data.xlsx</td><td><span class="status status-verified">Verified</span></td><td class="mono">1 hr ago</td></tr>
+            <tr><td class="file-name">aws_config.json</td><td><span class="status status-failed">Failed</span></td><td class="mono">3 hr ago</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

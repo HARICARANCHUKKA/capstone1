@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWS Services — QuantumVault</title>
+<link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+</head>
+<body>
+<canvas id="particles"></canvas>
+<aside class="sidebar">
+  <a href="index.html" class="sidebar-brand"><span class="q-icon">⬡</span> QuantumVault</a>
+  <nav class="sidebar-nav">
+    <div class="nav-section">Main</div>
+    <a href="dashboard.html"><span class="nav-icon">📊</span> Dashboard</a>
+    <a href="upload.html"><span class="nav-icon">⬆</span> Upload File</a>
+    <a href="my-files.html"><span class="nav-icon">📁</span> My Files</a>
+    <a href="verify.html"><span class="nav-icon">✅</span> Verify File</a>
+    <div class="nav-section">Security</div>
+    <a href="signatures.html"><span class="nav-icon">🔏</span> Signatures</a>
+    <a href="audit-log.html"><span class="nav-icon">📋</span> Audit Log</a>
+    <a href="aws-services.html" class="active"><span class="nav-icon">☁️</span> AWS Services</a>
+    <div class="nav-section">Account</div>
+    <a href="profile.html"><span class="nav-icon">👤</span> Profile</a>
+    <a href="settings.html"><span class="nav-icon">⚙️</span> Settings</a>
+    <a href="about.html"><span class="nav-icon">ℹ️</span> About</a>
+    <a href="features.html"><span class="nav-icon">🚀</span> Features</a>
+    <a href="login.html" style="margin-top:1rem;color:var(--red)"><span class="nav-icon">🚪</span> Logout</a>
+  </nav>
+  <div class="sidebar-footer"><div class="user-pill"><div class="user-avatar">HC</div><div class="user-name">Hari Charan Chukka</div></div></div>
+</aside>
+<main class="main-content">
+  <div class="page-header fade-up">
+    <div class="page-title">AWS Services</div>
+    <div class="page-sub">All connected cloud services and their current status</div>
+  </div>
+  <div class="stats-grid fade-up">
+    <div class="stat-card green"><div class="stat-card-label">SERVICES ACTIVE</div><div class="stat-card-value">7</div><div class="stat-card-sub">All healthy</div><div class="stat-card-icon">☁️</div></div>
+    <div class="stat-card cyan"><div class="stat-card-label">S3 STORAGE</div><div class="stat-card-value">142 MB</div><div class="stat-card-sub">us-east-1</div><div class="stat-card-icon">🪣</div></div>
+    <div class="stat-card purple"><div class="stat-card-label">KMS CALLS</div><div class="stat-card-value">24</div><div class="stat-card-sub">This month</div><div class="stat-card-icon">🔑</div></div>
+    <div class="stat-card yellow"><div class="stat-card-label">REGION</div><div class="stat-card-value" style="font-size:1.1rem;margin-top:0.3rem">us-east-1</div><div class="stat-card-sub">N. Virginia</div><div class="stat-card-icon">🌐</div></div>
+  </div>
+  <div class="grid-2">
+    <div class="card fade-up">
+      <div class="card-header"><span class="card-title">SERVICE STATUS</span><span class="card-badge badge-green">All Operational</span></div>
+      <div style="display:flex;flex-direction:column;gap:0">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:0.9rem 0;border-bottom:1px solid var(--border)">
+          <div style="display:flex;align-items:center;gap:0.75rem"><span style="font-size:1.3rem">🪣</span><div><div style="font-size:0.88rem;font-weight:500;color:var(--text)">Amazon S3</div><div style="font-size:0.75rem;color:var(--text3);font-family:var(--font-mono)">quantumvault-files</div></div></div>
+          <span class="status status-verified">Active</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:0.9rem 0;border-bottom:1px solid var(--border)">
+          <div style="display:flex;align-items:center;gap:0.75rem"><span style="font-size:1.3rem">🔑</span><div><div style="font-size:0.88rem;font-weight:500;color:var(--text)">AWS KMS</div><div style="font-size:0.75rem;color:var(--text3);font-family:var(--font-mono)">quantumvault-signing-key</div></div></div>
+          <span class="status status-verified">Active</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:0.9rem 0;border-bottom:1px solid var(--border)">
+          <div style="display:flex;align-items:center;gap:0.75rem"><span style="font-size:1.3rem">🔐</span><div><div style="font-size:0.88rem;font-weight:500;color:var(--text)">AWS IAM</div><div style="font-size:0.75rem;color:var(--text3);font-family:var(--font-mono)">Least-privilege roles</div></div></div>
+          <span class="status status-verified">Hardened</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:0.9rem 0;border-bottom:1px solid var(--border)">
+          <div style="display:flex;align-items:center;gap:0.75rem"><span style="font-size:1.3rem">🌐</span><div><div style="font-size:0.88rem;font-weight:500;color:var(--text)">AWS Amplify</div><div style="font-size:0.75rem;color:var(--text3);font-family:var(--font-mono)">Frontend hosting + HTTPS</div></div></div>
+          <span class="status status-verified">Live</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:0.9rem 0;border-bottom:1px solid var(--border)">
+          <div style="display:flex;align-items:center;gap:0.75rem"><span style="font-size:1.3rem">⚙️</span><div><div style="font-size:0.88rem;font-weight:500;color:var(--text)">Elastic Beanstalk</div><div style="font-size:0.75rem;color:var(--text3);font-family:var(--font-mono)">Python Flask backend</div></div></div>
+          <span class="status status-verified">Running</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:0.9rem 0;border-bottom:1px solid var(--border)">
+          <div style="display:flex;align-items:center;gap:0.75rem"><span style="font-size:1.3rem">📊</span><div><div style="font-size:0.88rem;font-weight:500;color:var(--text)">CloudWatch</div><div style="font-size:0.75rem;color:var(--text3);font-family:var(--font-mono)">Logging + monitoring</div></div></div>
+          <span class="status status-verified">Active</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:0.9rem 0">
+          <div style="display:flex;align-items:center;gap:0.75rem"><span style="font-size:1.3rem">🏷️</span><div><div style="font-size:0.88rem;font-weight:500;color:var(--text)">Certificate Manager</div><div style="font-size:0.75rem;color:var(--text3);font-family:var(--font-mono)">TLS/HTTPS certificate</div></div></div>
+          <span class="status status-verified">Valid</span>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="card fade-up">
+        <div class="card-header"><span class="card-title">S3 BUCKET INFO</span></div>
+        <div style="display:flex;flex-direction:column;gap:0.75rem">
+          <div class="hash-display" style="font-size:0.8rem">Bucket: quantumvault-files<br>Region: us-east-1<br>Encryption: SSE-S3 (AES-256)<br>Public Access: BLOCKED<br>Versioning: ENABLED</div>
+        </div>
+      </div>
+      <div class="card fade-up">
+        <div class="card-header"><span class="card-title">KMS KEY INFO</span></div>
+        <div class="hash-display" style="font-size:0.8rem">Alias: quantumvault-signing-key<br>Type: Asymmetric (Sign/Verify)<br>Spec: RSA_2048 / ML-DSA<br>State: ENABLED<br>ARN: arn:aws:kms:us-east-1:...</div>
+      </div>
+    </div>
+  </div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

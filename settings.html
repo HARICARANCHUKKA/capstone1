@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Settings — QuantumVault</title>
+<link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+</head>
+<body>
+<canvas id="particles"></canvas>
+<aside class="sidebar">
+  <a href="index.html" class="sidebar-brand"><span class="q-icon">⬡</span> QuantumVault</a>
+  <nav class="sidebar-nav">
+    <div class="nav-section">Main</div>
+    <a href="dashboard.html"><span class="nav-icon">📊</span> Dashboard</a>
+    <a href="upload.html"><span class="nav-icon">⬆</span> Upload File</a>
+    <a href="my-files.html"><span class="nav-icon">📁</span> My Files</a>
+    <a href="verify.html"><span class="nav-icon">✅</span> Verify File</a>
+    <div class="nav-section">Security</div>
+    <a href="signatures.html"><span class="nav-icon">🔏</span> Signatures</a>
+    <a href="audit-log.html"><span class="nav-icon">📋</span> Audit Log</a>
+    <a href="aws-services.html"><span class="nav-icon">☁️</span> AWS Services</a>
+    <div class="nav-section">Account</div>
+    <a href="profile.html"><span class="nav-icon">👤</span> Profile</a>
+    <a href="settings.html" class="active"><span class="nav-icon">⚙️</span> Settings</a>
+    <a href="about.html"><span class="nav-icon">ℹ️</span> About</a>
+    <a href="features.html"><span class="nav-icon">🚀</span> Features</a>
+    <a href="login.html" style="margin-top:1rem;color:var(--red)"><span class="nav-icon">🚪</span> Logout</a>
+  </nav>
+  <div class="sidebar-footer"><div class="user-pill"><div class="user-avatar">HC</div><div class="user-name">Hari Charan Chukka</div></div></div>
+</aside>
+<main class="main-content">
+  <div class="page-header fade-up">
+    <div class="page-title">Settings</div>
+    <div class="page-sub">Manage your security and notification preferences</div>
+  </div>
+  <div class="grid-2">
+    <div>
+      <div class="card fade-up">
+        <div class="card-header"><span class="card-title">SECURITY SETTINGS</span></div>
+        <div class="settings-section">
+          <div class="setting-row"><div class="setting-info"><h5>Two-Factor Authentication</h5><p>Add an extra layer of login security</p></div><div class="toggle on"></div></div>
+          <div class="setting-row"><div class="setting-info"><h5>Login Notifications</h5><p>Email alert on every new login</p></div><div class="toggle on"></div></div>
+          <div class="setting-row"><div class="setting-info"><h5>Tamper Alerts</h5><p>Instant alert when verification fails</p></div><div class="toggle on"></div></div>
+          <div class="setting-row"><div class="setting-info"><h5>Session Timeout</h5><p>Auto logout after 30 minutes inactive</p></div><div class="toggle"></div></div>
+        </div>
+      </div>
+      <div class="card fade-up">
+        <div class="card-header"><span class="card-title">ENCRYPTION SETTINGS</span></div>
+        <div class="settings-section">
+          <div class="setting-row"><div class="setting-info"><h5>AES-256 Encryption</h5><p>Encrypt all files before S3 storage</p></div><div class="toggle on"></div></div>
+          <div class="setting-row"><div class="setting-info"><h5>Post-Quantum Signatures</h5><p>Sign all files with CRYSTALS-Dilithium</p></div><div class="toggle on"></div></div>
+          <div class="setting-row"><div class="setting-info"><h5>Auto-Verify on Download</h5><p>Verify integrity before serving file</p></div><div class="toggle on"></div></div>
+          <div class="setting-row"><div class="setting-info"><h5>KMS Key Auto-Rotation</h5><p>Rotate encryption keys annually</p></div><div class="toggle"></div></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="card fade-up">
+        <div class="card-header"><span class="card-title">NOTIFICATIONS</span></div>
+        <div class="settings-section">
+          <div class="setting-row"><div class="setting-info"><h5>Upload Complete</h5><p>Notify when file is stored</p></div><div class="toggle on"></div></div>
+          <div class="setting-row"><div class="setting-info"><h5>Verification Complete</h5><p>Notify when verification finishes</p></div><div class="toggle on"></div></div>
+          <div class="setting-row"><div class="setting-info"><h5>Weekly Summary</h5><p>Weekly activity report by email</p></div><div class="toggle"></div></div>
+          <div class="setting-row"><div class="setting-info"><h5>Security Alerts</h5><p>Immediate alerts for security events</p></div><div class="toggle on"></div></div>
+        </div>
+      </div>
+      <div class="card fade-up">
+        <div class="card-header"><span class="card-title">DANGER ZONE</span></div>
+        <div style="display:flex;flex-direction:column;gap:0.75rem">
+          <div class="alert alert-yellow"><span class="alert-icon">⚠️</span><div><strong>Delete All Files</strong><br><span style="font-size:0.8rem">Permanently remove all uploaded files and signatures. This cannot be undone.</span></div></div>
+          <button class="btn-danger">Delete All Files</button>
+          <button class="btn-danger" style="background:transparent;color:var(--red);border:1px solid var(--red)">Delete Account</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

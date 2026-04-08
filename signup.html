@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign Up — QuantumVault</title>
+<link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+</head>
+<body>
+<canvas id="particles"></canvas>
+<nav class="navbar">
+  <a href="index.html" class="nav-brand"><span class="q-icon">⬡</span> QuantumVault</a>
+  <div class="nav-links">
+    <a href="login.html" class="btn-nav">Sign In</a>
+  </div>
+</nav>
+
+<div class="auth-page" style="padding-top:64px">
+  <div class="auth-split fade-in">
+    <div class="auth-left">
+      <div class="auth-left-badge">🚀 Free Account — No Credit Card</div>
+      <h2>Start Protecting Your Files <span>Today</span></h2>
+      <p>Create your QuantumVault account and immediately start uploading, encrypting, and verifying files with post-quantum security.</p>
+      <div class="auth-features">
+        <div class="auth-feature"><span class="check">✓</span> Unlimited file uploads</div>
+        <div class="auth-feature"><span class="check">✓</span> Post-quantum digital signatures</div>
+        <div class="auth-feature"><span class="check">✓</span> Instant tamper detection</div>
+        <div class="auth-feature"><span class="check">✓</span> Secure AWS cloud storage</div>
+        <div class="auth-feature"><span class="check">✓</span> Full audit trail & history</div>
+      </div>
+    </div>
+    <div class="auth-right">
+      <div class="auth-header">
+        <h3>Create Account</h3>
+        <p>Set up your quantum-secured vault in seconds</p>
+      </div>
+      <form class="auth-form" onsubmit="handleSignup(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>FIRST NAME</label>
+            <input type="text" class="form-input" placeholder="Hari" required>
+          </div>
+          <div class="form-group">
+            <label>LAST NAME</label>
+            <input type="text" class="form-input" placeholder="Chukka" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>EMAIL ADDRESS</label>
+          <div class="input-icon-wrap">
+            <span class="input-icon">✉</span>
+            <input type="email" class="form-input" placeholder="you@example.com" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>PASSWORD</label>
+          <div class="input-icon-wrap">
+            <span class="input-icon">🔒</span>
+            <input type="password" class="form-input" id="password" placeholder="Create a strong password" required>
+          </div>
+          <div class="strength-bar"><div class="strength-fill"></div></div>
+          <span class="form-hint">Use 8+ characters with uppercase, numbers, and symbols</span>
+        </div>
+        <div class="form-group">
+          <label>CONFIRM PASSWORD</label>
+          <div class="input-icon-wrap">
+            <span class="input-icon">🔒</span>
+            <input type="password" class="form-input" placeholder="Repeat your password" required>
+          </div>
+        </div>
+        <div class="form-check">
+          <input type="checkbox" id="terms" required>
+          <label for="terms">I agree to the <a href="#" class="form-link">Terms of Service</a> and <a href="#" class="form-link">Privacy Policy</a></label>
+        </div>
+        <button type="submit" class="btn-primary btn-full">Create My QuantumVault</button>
+        <div class="auth-switch">Already have an account? <a href="login.html">Sign in</a></div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+function handleSignup(e) {
+  e.preventDefault();
+  window.location.href = 'dashboard.html';
+}
+</script>
+</body>
+</html>

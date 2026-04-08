@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Files — QuantumVault</title>
+<link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+</head>
+<body>
+<canvas id="particles"></canvas>
+<aside class="sidebar">
+  <a href="index.html" class="sidebar-brand"><span class="q-icon">⬡</span> QuantumVault</a>
+  <nav class="sidebar-nav">
+    <div class="nav-section">Main</div>
+    <a href="dashboard.html"><span class="nav-icon">📊</span> Dashboard</a>
+    <a href="upload.html"><span class="nav-icon">⬆</span> Upload File</a>
+    <a href="my-files.html" class="active"><span class="nav-icon">📁</span> My Files</a>
+    <a href="verify.html"><span class="nav-icon">✅</span> Verify File</a>
+    <div class="nav-section">Security</div>
+    <a href="signatures.html"><span class="nav-icon">🔏</span> Signatures</a>
+    <a href="audit-log.html"><span class="nav-icon">📋</span> Audit Log</a>
+    <a href="aws-services.html"><span class="nav-icon">☁️</span> AWS Services</a>
+    <div class="nav-section">Account</div>
+    <a href="profile.html"><span class="nav-icon">👤</span> Profile</a>
+    <a href="settings.html"><span class="nav-icon">⚙️</span> Settings</a>
+    <a href="about.html"><span class="nav-icon">ℹ️</span> About</a>
+    <a href="features.html"><span class="nav-icon">🚀</span> Features</a>
+    <a href="login.html" style="margin-top:1rem;color:var(--red)"><span class="nav-icon">🚪</span> Logout</a>
+  </nav>
+  <div class="sidebar-footer"><div class="user-pill"><div class="user-avatar">HC</div><div class="user-name">Hari Charan Chukka</div></div></div>
+</aside>
+
+<main class="main-content">
+  <div class="page-header fade-up">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div><div class="page-title">My Files</div><div class="page-sub">24 files stored — <span>142 MB used</span></div></div>
+      <a href="upload.html" class="btn-primary">⬆ Upload New</a>
+    </div>
+  </div>
+
+  <!-- Search + Filter -->
+  <div class="card fade-up" style="padding:1rem 1.5rem">
+    <div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap">
+      <div class="input-icon-wrap" style="flex:1;min-width:200px">
+        <span class="input-icon">🔍</span>
+        <input type="text" class="form-input" placeholder="Search files..." style="padding-left:2.75rem">
+      </div>
+      <select class="form-input" style="width:auto;padding-right:1rem">
+        <option>All Files</option>
+        <option>Verified</option>
+        <option>Pending</option>
+        <option>Failed</option>
+      </select>
+      <select class="form-input" style="width:auto;padding-right:1rem">
+        <option>Newest First</option>
+        <option>Oldest First</option>
+        <option>Name A-Z</option>
+        <option>Largest First</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Files Table -->
+  <div class="card fade-up">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th><input type="checkbox"></th>
+          <th>File Name</th>
+          <th>Size</th>
+          <th>Hash (SHA-256)</th>
+          <th>Status</th>
+          <th>Uploaded</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="file-table">
+        <!-- Rows injected by JS -->
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Pagination -->
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:1rem" class="fade-up">
+    <div style="font-size:0.83rem;color:var(--text2)">Showing 1–10 of 24 files</div>
+    <div style="display:flex;gap:0.5rem">
+      <button class="btn-ghost" style="padding:0.4rem 0.9rem;font-size:0.8rem">← Prev</button>
+      <button class="btn-outline" style="padding:0.4rem 0.75rem;font-size:0.8rem">1</button>
+      <button class="btn-ghost" style="padding:0.4rem 0.75rem;font-size:0.8rem">2</button>
+      <button class="btn-ghost" style="padding:0.4rem 0.75rem;font-size:0.8rem">3</button>
+      <button class="btn-ghost" style="padding:0.4rem 0.9rem;font-size:0.8rem">Next →</button>
+    </div>
+  </div>
+</main>
+
+<script src="app.js"></script>
+<script>
+const files = [
+  { name: 'capstone_report.pdf', size: '1.4 MB', hash: 'a3f8c2...9d1e', status: 'verified', date: 'Mar 25, 2026' },
+  { name: 'research_data.xlsx', size: '380 KB', hash: 'b7e1d4...3f2a', status: 'verified', date: 'Mar 24, 2026' },
+  { name: 'project_notes.docx', size: '92 KB', hash: 'c9a2b5...7e4d', status: 'pending', date: 'Mar 23, 2026' },
+  { name: 'aws_config.json', size: '4 KB', hash: 'd1f3e6...8c5b', status: 'failed', date: 'Mar 22, 2026' },
+  { name: 'presentation.pptx', size: '2.1 MB', hash: 'e4d7a2...1b9f', status: 'verified', date: 'Mar 21, 2026' },
+  { name: 'thesis_draft.docx', size: '540 KB', hash: 'f2b8c9...4e7a', status: 'verified', date: 'Mar 20, 2026' },
+  { name: 'database_backup.zip', size: '8.3 MB', hash: 'a1c5e8...2d4b', status: 'verified', date: 'Mar 19, 2026' },
+  { name: 'certificates.pdf', size: '220 KB', hash: 'b3f7a1...9c6e', status: 'verified', date: 'Mar 18, 2026' },
+  { name: 'interview_notes.txt', size: '12 KB', hash: 'c8e2d5...7f1a', status: 'verified', date: 'Mar 17, 2026' },
+  { name: 'code_archive.zip', size: '4.7 MB', hash: 'd4a9b3...5e8c', status: 'pending', date: 'Mar 16, 2026' },
+];
+const tb = document.getElementById('file-table');
+const statusClass = { verified:'status-verified', pending:'status-pending', failed:'status-failed' };
+const statusLabel = { verified:'Verified', pending:'Pending', failed:'Failed' };
+files.forEach(f => {
+  tb.innerHTML += `<tr>
+    <td><input type="checkbox"></td>
+    <td class="file-name">📄 ${f.name}</td>
+    <td class="mono">${f.size}</td>
+    <td class="mono" style="color:var(--cyan)">${f.hash}</td>
+    <td><span class="status ${statusClass[f.status]}">${statusLabel[f.status]}</span></td>
+    <td class="mono">${f.date}</td>
+    <td>
+      <div style="display:flex;gap:0.4rem">
+        <a href="verify.html" class="btn-outline" style="font-size:0.72rem;padding:0.25rem 0.6rem">Verify</a>
+        <button class="btn-ghost" style="font-size:0.72rem;padding:0.25rem 0.6rem">⬇</button>
+        <button class="btn-danger" style="font-size:0.72rem;padding:0.25rem 0.6rem">✕</button>
+      </div>
+    </td>
+  </tr>`;
+});
+</script>
+</body>
+</html>

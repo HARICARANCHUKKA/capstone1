@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — QuantumVault</title>
+<link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+</head>
+<body>
+<canvas id="particles"></canvas>
+<aside class="sidebar">
+  <a href="index.html" class="sidebar-brand"><span class="q-icon">⬡</span> QuantumVault</a>
+  <nav class="sidebar-nav">
+    <div class="nav-section">Main</div>
+    <a href="dashboard.html"><span class="nav-icon">📊</span> Dashboard</a>
+    <a href="upload.html"><span class="nav-icon">⬆</span> Upload File</a>
+    <a href="my-files.html"><span class="nav-icon">📁</span> My Files</a>
+    <a href="verify.html"><span class="nav-icon">✅</span> Verify File</a>
+    <div class="nav-section">Security</div>
+    <a href="signatures.html"><span class="nav-icon">🔏</span> Signatures</a>
+    <a href="audit-log.html"><span class="nav-icon">📋</span> Audit Log</a>
+    <a href="aws-services.html"><span class="nav-icon">☁️</span> AWS Services</a>
+    <div class="nav-section">Account</div>
+    <a href="profile.html"><span class="nav-icon">👤</span> Profile</a>
+    <a href="settings.html"><span class="nav-icon">⚙️</span> Settings</a>
+    <a href="about.html" class="active"><span class="nav-icon">ℹ️</span> About</a>
+    <a href="features.html"><span class="nav-icon">🚀</span> Features</a>
+    <a href="login.html" style="margin-top:1rem;color:var(--red)"><span class="nav-icon">🚪</span> Logout</a>
+  </nav>
+  <div class="sidebar-footer"><div class="user-pill"><div class="user-avatar">HC</div><div class="user-name">Hari Charan Chukka</div></div></div>
+</aside>
+<main class="main-content">
+  <div class="page-header fade-up">
+    <div class="page-title">About QuantumVault</div>
+    <div class="page-sub">Master's Capstone Project — Pace University, New York, Spring 2026</div>
+  </div>
+  <div class="card fade-up">
+    <div class="card-header"><span class="card-title">PROJECT OVERVIEW</span></div>
+    <div class="grid-2">
+      <div>
+        <p style="color:var(--text2);font-size:0.92rem;line-height:1.8;margin-bottom:1rem">QuantumVault is a secure cloud-based web application built as a capstone project for the Master of Science in Cybersecurity program at Pace University, New York.</p>
+        <p style="color:var(--text2);font-size:0.92rem;line-height:1.8;margin-bottom:1rem">The project demonstrates how post-quantum cryptography (PQC) can be practically integrated into a real AWS cloud application — protecting files against both current cyber threats and the future threat of quantum computing.</p>
+        <p style="color:var(--text2);font-size:0.92rem;line-height:1.8">The system uses SHA-256 hashing, AES-256 encryption, and CRYSTALS-Dilithium digital signatures (NIST FIPS 204) to ensure that uploaded files remain confidential, intact, and authentic.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:0.75rem">
+        <div style="background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:1rem"><div style="font-size:0.72rem;color:var(--text3);font-family:var(--font-mono);margin-bottom:0.3rem">STUDENT</div><div style="color:var(--text)">Hari Charan Chukka</div></div>
+        <div style="background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:1rem"><div style="font-size:0.72rem;color:var(--text3);font-family:var(--font-mono);margin-bottom:0.3rem">ADVISOR</div><div style="color:var(--text)">Professor Joe Acampora</div></div>
+        <div style="background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:1rem"><div style="font-size:0.72rem;color:var(--text3);font-family:var(--font-mono);margin-bottom:0.3rem">INSTITUTION</div><div style="color:var(--text)">Pace University, New York</div></div>
+        <div style="background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:1rem"><div style="font-size:0.72rem;color:var(--text3);font-family:var(--font-mono);margin-bottom:0.3rem">SEMESTER</div><div style="color:var(--cyan)">Spring 2026</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="grid-3 fade-up">
+    <div class="card"><div style="text-align:center;padding:0.5rem"><div style="font-size:2.5rem;margin-bottom:0.75rem">🔐</div><div style="font-family:var(--font-head);font-size:0.85rem;color:var(--cyan);margin-bottom:0.5rem">AES-256</div><div style="font-size:0.82rem;color:var(--text2)">Military-grade file encryption before cloud storage</div></div></div>
+    <div class="card"><div style="text-align:center;padding:0.5rem"><div style="font-size:2.5rem;margin-bottom:0.75rem">🧬</div><div style="font-family:var(--font-head);font-size:0.85rem;color:var(--green);margin-bottom:0.5rem">CRYSTALS-Dilithium</div><div style="font-size:0.82rem;color:var(--text2)">NIST FIPS 204 post-quantum digital signatures</div></div></div>
+    <div class="card"><div style="text-align:center;padding:0.5rem"><div style="font-size:2.5rem;margin-bottom:0.75rem">☁️</div><div style="font-family:var(--font-head);font-size:0.85rem;color:var(--purple);margin-bottom:0.5rem">AWS Powered</div><div style="font-size:0.82rem;color:var(--text2)">S3, KMS, Amplify, Elastic Beanstalk, IAM</div></div></div>
+  </div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

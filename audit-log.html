@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Audit Log — QuantumVault</title>
+<link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+</head>
+<body>
+<canvas id="particles"></canvas>
+<aside class="sidebar">
+  <a href="index.html" class="sidebar-brand"><span class="q-icon">⬡</span> QuantumVault</a>
+  <nav class="sidebar-nav">
+    <div class="nav-section">Main</div>
+    <a href="dashboard.html"><span class="nav-icon">📊</span> Dashboard</a>
+    <a href="upload.html"><span class="nav-icon">⬆</span> Upload File</a>
+    <a href="my-files.html"><span class="nav-icon">📁</span> My Files</a>
+    <a href="verify.html"><span class="nav-icon">✅</span> Verify File</a>
+    <div class="nav-section">Security</div>
+    <a href="signatures.html"><span class="nav-icon">🔏</span> Signatures</a>
+    <a href="audit-log.html" class="active"><span class="nav-icon">📋</span> Audit Log</a>
+    <a href="aws-services.html"><span class="nav-icon">☁️</span> AWS Services</a>
+    <div class="nav-section">Account</div>
+    <a href="profile.html"><span class="nav-icon">👤</span> Profile</a>
+    <a href="settings.html"><span class="nav-icon">⚙️</span> Settings</a>
+    <a href="about.html"><span class="nav-icon">ℹ️</span> About</a>
+    <a href="features.html"><span class="nav-icon">🚀</span> Features</a>
+    <a href="login.html" style="margin-top:1rem;color:var(--red)"><span class="nav-icon">🚪</span> Logout</a>
+  </nav>
+  <div class="sidebar-footer"><div class="user-pill"><div class="user-avatar">HC</div><div class="user-name">Hari Charan Chukka</div></div></div>
+</aside>
+<main class="main-content">
+  <div class="page-header fade-up">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div><div class="page-title">Audit Log</div><div class="page-sub">Complete tamper-evident record of all system activity</div></div>
+      <button class="btn-ghost">⬇ Export CSV</button>
+    </div>
+  </div>
+  <div class="card fade-up" style="padding:1rem 1.5rem;margin-bottom:1.5rem">
+    <div style="display:flex;gap:1rem;flex-wrap:wrap">
+      <select class="form-input" style="width:auto"><option>All Events</option><option>Uploads</option><option>Verifications</option><option>Logins</option><option>Failures</option></select>
+      <input type="date" class="form-input" style="width:auto">
+      <input type="date" class="form-input" style="width:auto">
+      <button class="btn-outline" style="padding:0.6rem 1rem">Filter</button>
+    </div>
+  </div>
+  <div class="card fade-up">
+    <div class="card-header"><span class="card-title">EVENT LOG</span><span class="card-badge badge-cyan">Real-time</span></div>
+    <table class="data-table">
+      <thead><tr><th>Time</th><th>Event</th><th>File / Resource</th><th>IP Address</th><th>Result</th></tr></thead>
+      <tbody id="log-body"></tbody>
+    </table>
+  </div>
+  <script>
+  const events=[
+    {t:'2026-03-26 14:32:01',e:'FILE_VERIFIED',r:'capstone_report.pdf',ip:'192.168.1.42',s:'verified'},
+    {t:'2026-03-26 13:15:44',e:'FILE_UPLOADED',r:'research_data.xlsx',ip:'192.168.1.42',s:'verified'},
+    {t:'2026-03-26 12:00:12',e:'LOGIN_SUCCESS',r:'hc@pace.edu',ip:'192.168.1.42',s:'verified'},
+    {t:'2026-03-26 11:48:33',e:'SIGNATURE_CREATED',r:'research_data.xlsx',ip:'AWS KMS',s:'verified'},
+    {t:'2026-03-26 10:22:05',e:'TAMPER_DETECTED',r:'aws_config.json',ip:'192.168.1.55',s:'failed'},
+    {t:'2026-03-25 16:10:22',e:'FILE_UPLOADED',r:'project_notes.docx',ip:'192.168.1.42',s:'pending'},
+    {t:'2026-03-25 09:05:11',e:'KMS_KEY_USED',r:'quantumvault-key',ip:'AWS KMS',s:'verified'},
+    {t:'2026-03-24 18:44:00',e:'LOGIN_FAILED',r:'unknown@test.com',ip:'103.45.22.100',s:'failed'},
+    {t:'2026-03-24 17:33:21',e:'FILE_VERIFIED',r:'presentation.pptx',ip:'192.168.1.42',s:'verified'},
+    {t:'2026-03-23 14:12:08',e:'S3_UPLOAD',r:'certificates.pdf',ip:'AWS S3',s:'verified'},
+  ];
+  const lb=document.getElementById('log-body');
+  const sc={verified:'status-verified',pending:'status-pending',failed:'status-failed'};
+  events.forEach(ev=>{
+    lb.innerHTML+=`<tr>
+      <td class="mono" style="font-size:0.78rem">${ev.t}</td>
+      <td class="mono" style="color:var(--cyan);font-size:0.8rem">${ev.e}</td>
+      <td class="file-name">${ev.r}</td>
+      <td class="mono">${ev.ip}</td>
+      <td><span class="status ${sc[ev.s]}">${ev.s.charAt(0).toUpperCase()+ev.s.slice(1)}</span></td>
+    </tr>`;
+  });
+  </script>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

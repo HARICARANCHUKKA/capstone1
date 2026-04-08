@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Signatures — QuantumVault</title>
+<link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+</head>
+<body>
+<canvas id="particles"></canvas>
+<aside class="sidebar">
+  <a href="index.html" class="sidebar-brand"><span class="q-icon">⬡</span> QuantumVault</a>
+  <nav class="sidebar-nav">
+    <div class="nav-section">Main</div>
+    <a href="dashboard.html"><span class="nav-icon">📊</span> Dashboard</a>
+    <a href="upload.html"><span class="nav-icon">⬆</span> Upload File</a>
+    <a href="my-files.html"><span class="nav-icon">📁</span> My Files</a>
+    <a href="verify.html"><span class="nav-icon">✅</span> Verify File</a>
+    <div class="nav-section">Security</div>
+    <a href="signatures.html" class="active"><span class="nav-icon">🔏</span> Signatures</a>
+    <a href="audit-log.html"><span class="nav-icon">📋</span> Audit Log</a>
+    <a href="aws-services.html"><span class="nav-icon">☁️</span> AWS Services</a>
+    <div class="nav-section">Account</div>
+    <a href="profile.html"><span class="nav-icon">👤</span> Profile</a>
+    <a href="settings.html"><span class="nav-icon">⚙️</span> Settings</a>
+    <a href="about.html"><span class="nav-icon">ℹ️</span> About</a>
+    <a href="features.html"><span class="nav-icon">🚀</span> Features</a>
+    <a href="login.html" style="margin-top:1rem;color:var(--red)"><span class="nav-icon">🚪</span> Logout</a>
+  </nav>
+  <div class="sidebar-footer"><div class="user-pill"><div class="user-avatar">HC</div><div class="user-name">Hari Charan Chukka</div></div></div>
+</aside>
+<main class="main-content">
+  <div class="page-header fade-up">
+    <div class="page-title">Digital Signatures</div>
+    <div class="page-sub">All post-quantum signatures generated via <span>AWS KMS + CRYSTALS-Dilithium</span></div>
+  </div>
+  <div class="stats-grid fade-up">
+    <div class="stat-card cyan"><div class="stat-card-label">TOTAL SIGNATURES</div><div class="stat-card-value">24</div><div class="stat-card-sub">All files signed</div><div class="stat-card-icon">🔏</div></div>
+    <div class="stat-card green"><div class="stat-card-label">VALID</div><div class="stat-card-value">22</div><div class="stat-card-sub">91.7% valid rate</div><div class="stat-card-icon">✅</div></div>
+    <div class="stat-card purple"><div class="stat-card-label">ALGORITHM</div><div class="stat-card-value" style="font-size:1rem;margin-top:0.3rem">ML-DSA</div><div class="stat-card-sub">FIPS 204 (Dilithium)</div><div class="stat-card-icon">🧬</div></div>
+    <div class="stat-card yellow"><div class="stat-card-label">KMS KEY</div><div class="stat-card-value" style="font-size:1rem;margin-top:0.3rem">Active</div><div class="stat-card-sub">quantumvault-key</div><div class="stat-card-icon">🔑</div></div>
+  </div>
+  <div class="card fade-up">
+    <div class="card-header"><span class="card-title">SIGNATURE RECORDS</span><span class="card-badge badge-cyan">CRYSTALS-Dilithium</span></div>
+    <table class="data-table">
+      <thead><tr><th>File</th><th>Signature ID</th><th>Algorithm</th><th>Key ARN</th><th>Status</th><th>Created</th></tr></thead>
+      <tbody>
+        <tr><td class="file-name">capstone_report.pdf</td><td class="mono" style="color:var(--cyan)">sig_a3f8c2...</td><td class="mono">ML-DSA (Dilithium)</td><td class="mono" style="font-size:0.7rem">arn:aws:kms:...abc</td><td><span class="status status-verified">Valid</span></td><td class="mono">Mar 25</td></tr>
+        <tr><td class="file-name">research_data.xlsx</td><td class="mono" style="color:var(--cyan)">sig_b7e1d4...</td><td class="mono">ML-DSA (Dilithium)</td><td class="mono" style="font-size:0.7rem">arn:aws:kms:...abc</td><td><span class="status status-verified">Valid</span></td><td class="mono">Mar 24</td></tr>
+        <tr><td class="file-name">aws_config.json</td><td class="mono" style="color:var(--cyan)">sig_d1f3e6...</td><td class="mono">ML-DSA (Dilithium)</td><td class="mono" style="font-size:0.7rem">arn:aws:kms:...abc</td><td><span class="status status-failed">Invalid</span></td><td class="mono">Mar 22</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card fade-up">
+    <div class="card-header"><span class="card-title">ABOUT CRYSTALS-DILITHIUM</span></div>
+    <div class="grid-2">
+      <div>
+        <p style="color:var(--text2);font-size:0.88rem;line-height:1.7;margin-bottom:1rem">CRYSTALS-Dilithium (now standardized as ML-DSA under NIST FIPS 204) is a lattice-based digital signature scheme. It is resistant to attacks from both classical and quantum computers.</p>
+        <p style="color:var(--text2);font-size:0.88rem;line-height:1.7">Its security relies on the Module Learning With Errors (MLWE) problem — a mathematical problem that even quantum computers cannot solve efficiently using known algorithms.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:0.75rem">
+        <div style="background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:0.9rem"><div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--text3);margin-bottom:0.3rem">STANDARD</div><div style="color:var(--cyan);font-size:0.88rem">NIST FIPS 204 — ML-DSA</div></div>
+        <div style="background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:0.9rem"><div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--text3);margin-bottom:0.3rem">SECURITY BASIS</div><div style="color:var(--green);font-size:0.88rem">Module Learning With Errors (MLWE)</div></div>
+        <div style="background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:0.9rem"><div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--text3);margin-bottom:0.3rem">SIGNING SPEED</div><div style="color:var(--purple);font-size:0.88rem">~0.65 ms at NIST Security Level 2</div></div>
+      </div>
+    </div>
+  </div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
