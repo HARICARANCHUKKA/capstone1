@@ -7,8 +7,10 @@
 <link rel="stylesheet" href="styles.css">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
 </head>
+
 <body>
 <canvas id="particles"></canvas>
+
 <nav class="navbar">
   <div class="nav-brand"><span class="q-icon">⬡</span> QuantumVault</div>
   <div class="nav-links">
@@ -23,11 +25,16 @@
 <section class="hero">
   <div class="hero-badge">🔒 NIST FIPS 204 Certified — CRYSTALS-Dilithium</div>
   <h1 class="hero-title">Quantum-Proof<br><span class="glow-text">Cloud Security</span></h1>
-  <p class="hero-subtitle">Protect your files with post-quantum cryptography. SHA-256 hashing, AES-256 encryption, and CRYSTALS-Dilithium digital signatures — all powered by AWS.</p>
+  <p class="hero-subtitle">
+    Protect your files with post-quantum cryptography. SHA-256 hashing, AES-256 encryption,
+    and CRYSTALS-Dilithium digital signatures — all powered by AWS.
+  </p>
+
   <div class="hero-actions">
     <a href="signup.html" class="btn-primary">Start Protecting Files</a>
     <a href="features.html" class="btn-ghost">See How It Works →</a>
   </div>
+
   <div class="hero-stats">
     <div class="stat"><span class="stat-num">256-bit</span><span class="stat-label">AES Encryption</span></div>
     <div class="stat-div"></div>
@@ -46,9 +53,77 @@
   <div class="fp-card"><div class="fp-icon">☁️</div><h3>Store</h3><p>Secure AWS S3 storage with full audit trail</p></div>
 </section>
 
+<!-- 🔥 FILE UPLOAD SECTION -->
+<section style="text-align:center; padding:50px;">
+  <h2>Upload Secure File</h2>
+
+  <input type="file" id="fileInput" />
+  <br><br>
+
+  <button onclick="uploadFile()" style="padding:10px 20px; cursor:pointer;">
+    Upload File
+  </button>
+
+  <p id="status"></p>
+</section>
+
 <footer class="footer">
   <p>© 2026 QuantumVault — Pace University Capstone Project | Hari Charan Chukka</p>
 </footer>
+
+<!-- Keep your particles script -->
 <script src="app.js"></script>
+
+<!-- 🔥 UPLOAD LOGIC -->
+<script>
+const API_URL = "https://vgfofvcnuf.execute-api.us-east-1.amazonaws.com/upload-url";
+
+async function uploadFile() {
+  const file = document.getElementById("fileInput").files[0];
+  const status = document.getElementById("status");
+
+  if (!file) {
+    status.innerText = "Select a file first";
+    return;
+  }
+
+  try {
+    status.innerText = "Getting secure upload link...";
+
+    const res = await fetch(API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        fileName: file.name,
+        fileType: file.type
+      })
+    });
+
+    const data = await res.json();
+
+    if (!data.uploadUrl) {
+      status.innerText = "Failed to get upload URL";
+      return;
+    }
+
+    status.innerText = "Uploading...";
+
+    await fetch(data.uploadUrl, {
+      method: "PUT",
+      headers: {
+        "Content-Type": file.type
+      },
+      body: file
+    });
+
+    status.innerText = "✅ Upload successful!";
+  } catch (err) {
+    status.innerText = "❌ Error: " + err.message;
+  }
+}
+</script>
+
 </body>
 </html>
