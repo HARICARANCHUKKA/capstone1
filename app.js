@@ -222,6 +222,8 @@ document.querySelectorAll('.sidebar-nav a, .nav-links a').forEach(link => {
             <a class="showcase-link" href="upload.html">Upload</a>
             <a class="showcase-link" href="verify.html">Verify</a>
             <a class="showcase-link" href="my-files.html">My Files</a>
+            <a class="showcase-link" href="billing.html">Billing</a>
+            
           </div>
         </div>
         <div class="page-showcase-media">
